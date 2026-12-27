@@ -1,0 +1,67 @@
+name: StandByClockWidget
+options:
+  bundleIdPrefix: com.sinaaychen
+  deploymentTarget:
+    iOS: "18.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  StandByClockApp:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sinaaychen.StandByClockApp
+    sources:
+      - path: StandByClockApp
+      - path: Shared
+    info:
+      path: StandByClockApp/Info.plist
+      properties:
+        CFBundleDisplayName: StandBy Clock
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSSupportsLiveActivities: true
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    entitlements:
+      path: StandByClockApp/StandByClockApp.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.sinaaychen.standbyclock
+    dependencies:
+      - target: StandByClockWidgetExtension
+        embed: true
+
+  StandByClockWidgetExtension:
+    type: app-extension
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sinaaychen.StandByClockApp.WidgetExtension
+        SKIP_INSTALL: true
+    sources:
+      - path: StandByClockWidget
+      - path: Shared
+    info:
+      path: StandByClockWidget/Info.plist
+      properties:
+        CFBundleDisplayName: StandBy Clock Widgets
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: StandByClockWidget/StandByClockWidgetExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.sinaaychen.standbyclock
