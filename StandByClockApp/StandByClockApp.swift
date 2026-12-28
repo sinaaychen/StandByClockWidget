@@ -133,8 +133,9 @@ final class BatterySyncManager: ObservableObject {
             nc.publisher(for: name)
                 .receive(on: RunLoop.main)
                 .sink { [weak self] _ in
-                    Task { @MainActor [weak self] in
-                        self?.refresh()
+                    guard let self else { return }
+                    Task { @MainActor in
+                        self.refresh()
                     }
                 }
                 .store(in: &cancellables)
