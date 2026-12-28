@@ -98,8 +98,7 @@ final class BatterySyncManager: ObservableObject {
     }
 
     private func updateLiveActivityIfNeeded() {
-        let currentActivities = Activity<StandByClockAttributes>.activities
-        guard !currentActivities.isEmpty else {
+        guard !Activity<StandByClockAttributes>.activities.isEmpty else {
             isLiveActivityRunning = false
             return
         }
@@ -109,8 +108,8 @@ final class BatterySyncManager: ObservableObject {
             timeFormat: selectedFormat,
             referenceDate: .now
         )
-        Task {
-            for activity in currentActivities {
+        Task.detached {
+            for activity in Activity<StandByClockAttributes>.activities {
                 await activity.update(ActivityContent(state: state, staleDate: nil))
             }
         }
